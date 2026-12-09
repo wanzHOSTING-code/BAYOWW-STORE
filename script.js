@@ -371,12 +371,10 @@ window.showPage = function(page, button){
 ============================ */
 
 /* 
-    NOMOR WHATSAPP OWNER
-    Format: 628xxxxxxxxxx
-    Jangan pakai + dan jangan pakai 0 di depan.
+    LINK DISCORD OWNER
+    Semua tombol Tanya & Beli diarahkan ke sini.
 */
-
-const OWNER_WHATSAPP = "628132954973";
+const OWNER_DISCORD = "https://discord.gg/bayowwstore";
 
 
 /* =========================
@@ -574,19 +572,22 @@ function renderProducts(){
 
 
 /* =========================
-   WHATSAPP
+   BUKA DISCORD
 ========================= */
 
-function openWhatsApp(message){
+function openDiscord(message){
 
-    const url =
-        "https://wa.me/" +
-        OWNER_WHATSAPP +
-        "?text=" +
-        encodeURIComponent(message);
+    // Discord tidak mendukung pre-filled text lewat URL,
+    // jadi kita salin pesan ke clipboard lalu buka server Discord.
+    if(message && navigator.clipboard){
+        navigator.clipboard.writeText(message).catch(()=>{});
+    }
 
-    window.open(url,"_blank");
+    window.open(OWNER_DISCORD, "_blank");
 
+    if(message){
+        showToast("Pesan disalin. Tempel di Discord ya!");
+    }
 }
 
 
@@ -615,7 +616,7 @@ Apakah produk tersebut masih tersedia?
 
 Terima kasih 🙏`;
 
-    openWhatsApp(message);
+    openDiscord(message);
 
 };
 
@@ -645,7 +646,7 @@ Saya siap melakukan pembayaran.
 
 Mohon info proses selanjutnya 🙏`;
 
-    openWhatsApp(message);
+    openDiscord(message);
 
 };
 
