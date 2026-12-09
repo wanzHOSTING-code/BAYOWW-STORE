@@ -388,17 +388,17 @@ const products = [
     {
         id: 1,
 
-        name: "Produk Premium A",
+        name: "TOP UP ROBUX & ALL LIMITED ITEMS",
 
         price: 25000,
 
-        image: "produk1.jpg",
+        image: "poster1.jpg",
 
         description:
-            "Produk premium dengan proses cepat dan mudah.",
+            "Sedia semua item terbatas (Valk, Dominus, Korblox, Headless). 100% Legal.",
 
         detail:
-            "• Proses cepat\n• Bisa langsung digunakan\n• Support admin",
+            "• Semua Limited Items Ready\n• Proses Cepat & Aman\n• 100% Original & Legal\n• Harga Bersaing",
 
         ready: true
     },
@@ -407,17 +407,17 @@ const products = [
     {
         id: 2,
 
-        name: "Produk Premium B",
+        name: "TOP UP ROBUX VIA USERNAME",
 
         price: 50000,
 
-        image: "produk2.jpg",
+        image: "poster2.jpg",
 
         description:
-            "Produk premium lainnya dengan kualitas terbaik.",
+            "Top up Robux praktis hanya menggunakan Username. Tanpa perlu login akun.",
 
         detail:
-            "• Ready setiap hari\n• Proses manual\n• Bantuan admin tersedia",
+            "• Hanya Butuh Username (Tanpa Password)\n• Proses Cepat\n• 100% Aman & Legal\n• Harga Terbaik",
 
         ready: true
     },
@@ -426,19 +426,19 @@ const products = [
     {
         id: 3,
 
-        name: "Produk Premium C",
+        name: "TOP UP ROBUX VIA LOGIN",
 
         price: 75000,
 
-        image: "produk3.jpg",
+        image: "poster3.jpg",
 
         description:
-            "Produk dengan stok terbatas.",
+            "Top up Robux via login akun dengan proses instan dan harga termurah.",
 
         detail:
-            "• Stok terbatas\n• Proses setelah pembayaran\n• Tidak bisa refund",
+            "• Login Aman & Terpercaya\n• Proses Instan\n• Garansi Akun\n• Harga Termurah",
 
-        ready: false
+        ready: true
     }
 
 ];
