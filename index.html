@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
+    <title>BAYOWW STORE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- LOADER -->
+    <div id="loaderWanz">
+        <div class="spinnerWanz"></div>
+        <h1>Loading</h1>
+        <h2>⌛︎</h2>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- APP FRAME -->
+    <div class="app-frame">
+
+                <!-- HEADER -->
+        <div class="header-area">
+            <div style="display:flex; gap:10px;">
+                <div class="btn-icon ripple" id="btnMenu">
+                    <i class="ri-apps-2-line"></i>
+                </div>
+                <div class="btn-icon ripple" id="musicBtn">
+                    <i class="ri-volume-up-line"></i>
+                </div>
+            </div>
+            <div class="logo-wanz">
+                WEL<span>COME</span>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <div class="btn-icon ripple" id="themeBtn">
+                    <i class="ri-sun-line"></i>
+                </div>
+                <div class="btn-icon ripple" onclick="toggleNotifPanel()">
+                    <i class="ri-notification-4-line"></i>
+                    <div class="notif-badge" id="notifBadge">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content-area" id="homePage">
+
+            <!-- PROFILE -->
+            <div class="profile-section">
+                <img class="p-img" src="foto4.jpg" alt="Profile" />
+                <div class="p-info">
+                    <h2 id="userName"></h2>
+                    <p><span class="status-dot"></span> Online &amp; Verified</p>
+                    <div class="social-bar">
+                        <a class="soc-icon ripple" href="https://instagram.com" onclick="playTick()" target="_blank">
+                            <i class="ri-instagram-fill"></i>
+                        </a>
+                        <a class="soc-icon ripple" href="https://telegram.org" onclick="playTick()" target="_blank">
+                            <i class="ri-telegram-fill"></i>
+                        </a>
+                        <a class="soc-icon ripple" href="https://linkedin.com" onclick="playTick()" target="_blank">
+                            <i class="ri-linkedin-fill"></i>
+                        </a>
+                        <!-- TAMBAHAN BARU -->
+                        <a class="soc-icon ripple" href="https://www.tiktok.com/@baylaa08?_r=1&_t=ZS-9C527dq6JK0" onclick="playTick()" target="_blank">
+                            <i class="ri-tiktok-fill"></i>
+                        </a>
+                        <a class="soc-icon ripple" href="https://discord.gg/ACq3hD7SG" onclick="playTick()" target="_blank">
+                            <i class="ri-discord-fill"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats-box">
+                <div class="stat"><h3>1.2K+</h3><small>Transaksi</small></div>
+                <div class="stat"><h3>99.9%</h3><small>Success</small></div>
+                <div class="stat"><h3>24/7</h3><small>Support</small></div>
+            </div>
+
+            <!-- VISITOR COUNTER -->
+            <div class="visitor-counter">
+                <div class="visitor-icon">
+                    <i class="ri-eye-line"></i>
+                </div>
+                <div>
+                    <h4 id="visitorCount">0</h4>
+                    <p>Pengunjung Website</p>
+                </div>
+            </div>
+
+            <!-- POSTER SLIDER -->
+            <div class="poster-slider">
+                <img src="poster1.jpg" class="poster-img active" alt="Poster 1" />
+                <img src="poster2.jpg" class="poster-img" alt="Poster 2" />
+                <img src="poster3.jpg" class="poster-img" alt="Poster 3" />
+            </div>
+
+            <!-- RUNNING TEXT -->
+            <div class="marquee-container">
+                <div class="marquee-text">
+                    INFO: Pembayaran Otomatis DANA &amp; ShopeePay tersedia 24 Jam • Hubungi Admin jika ada kendala • Jangan lupa simpan bukti transfer.
+                </div>
+            </div>
+
+            <!-- MENU TITLE -->
+            <div class="menu-title">Main Service</div>
+
+            <!-- MENU GRID -->
+            <div class="menu-grid">
+                <div class="menu-card card-qris-full ripple" onclick="openSheet('qris')">
+                    <div class="qris-left"><i class="ri-qr-scan-2-line"></i></div>
+                    <div class="qris-right">
+                        <h3>Scan QRIS</h3>
+                        <p>Instant Payment</p>
+                    </div>
+                </div>
+                <div class="menu-card ripple" onclick="openSheet('dana_only')">
+                    <div class="mc-icon" style="color:#10b981;"><i class="ri-wallet-3-fill"></i></div>
+                    <div class="mc-text">
+                        <h3>E-Wallet</h3>
+                        <p>Dana / OVO / GoPay</p>
+                    </div>
+                </div>
+                <div class="menu-card ripple" onclick="openSheet('bank')">
+                    <div class="mc-icon" style="color:#f59e0b;"><i class="ri-bank-card-fill"></i></div>
+                    <div class="mc-text">
+                        <h3>Transfer</h3>
+                        <p>Semua Bank</p>
+                    </div>
+                </div>
+                <div class="menu-card ripple" onclick="openSheet('pulsa')">
+                    <div class="mc-icon" style="color:#ef4444;"><i class="ri-smartphone-fill"></i></div>
+                    <div class="mc-text">
+                        <h3>Top Up</h3>
+                        <p>Pulsa All Op</p>
+                    </div>
+                </div>
+                <div class="menu-card ripple" onclick="openSheet('all')">
+                    <div class="mc-icon" style="color:#6366f1;"><i class="ri-grid-fill"></i></div>
+                    <div class="mc-text">
+                        <h3>Lainnya</h3>
+                        <p>Lihat Menu</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INFO FEATURES -->
+            <div class="info-features">
+                <div class="feat-item ripple" onclick="playTick()">
+                    <i class="ri-flashlight-fill feat-icon"></i>
+                    <div class="feat-text">
+                        <h5>Proses Cepat</h5>
+                        <p>Instant Process</p>
+                    </div>
+                </div>
+                <div class="feat-item ripple" onclick="playTick()">
+                    <i class="ri-shield-check-fill feat-icon"></i>
+                    <div class="feat-text">
+                        <h5>Aman 100%</h5>
+                        <p>Terverifikasi</p>
+                    </div>
+                </div>
+                <div class="feat-item ripple" onclick="playTick()">
+                    <i class="ri-customer-service-fill feat-icon"></i>
+                    <div class="feat-text">
+                        <h5>Admin 24/7</h5>
+                        <p>Siap Membantu</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROMO BANNER -->
+            <div class="promo-banner ripple">
+                <h4>Promo Diskon 10%</h4>
+                <p>Khusus pembeli yang sudah mencapai total Rp100.000.</p>
+                <i class="ri-coupon-3-line promo-deco"></i>
+            </div>
+
+            <div style="height:30px;"></div>
+        </div>
+
+        <!-- =========================
+             INFO PAGE
+        ========================= -->
+        <div class="extra-page" id="infoPage">
+
+            <div class="page-heading">
+                <div class="page-icon">
+                    <i class="ri-information-fill"></i>
+                </div>
+                <div>
+                    <h2>Info BAYOWW STORE</h2>
+                    <p>Informasi seputar layanan kami</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-icon">
+                    <i class="ri-shield-check-fill"></i>
+                </div>
+                <div>
+                    <h3>Layanan Aman</h3>
+                    <p>Gunakan informasi pembayaran yang tersedia di website resmi BAYOWW STORE.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-icon">
+                    <i class="ri-time-fill"></i>
+                </div>
+                <div>
+                    <h3>Layanan 24/7</h3>
+                    <p>Informasi pembayaran dapat diakses kapan saja.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-icon">
+                    <i class="ri-bank-card-fill"></i>
+                </div>
+                <div>
+                    <h3>Metode Pembayaran</h3>
+                    <p>DANA, ShopeePay, GoPay, OVO, LinkAja dan beberapa metode lainnya.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-icon">
+                    <i class="ri-customer-service-2-fill"></i>
+                </div>
+                <div>
+                    <h3>Butuh Bantuan?</h3>
+                    <p>Gunakan fitur Live Support untuk menghubungi admin jika mengalami kendala.</p>
+                </div>
+            </div>
+
+            <div class="info-warning">
+                <i class="ri-error-warning-fill"></i>
+                <div>
+                    <strong>Perhatian</strong>
+                    <p>Pastikan nomor tujuan pembayaran sudah benar sebelum melakukan transfer.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- =========================
+             LINKS PAGE (PREMIUM)
+        ========================= -->
+        <div class="extra-page" id="linksPage">
+
+            <div class="links-profile">
+                <div class="links-avatar-wrap">
+                    <img src="foto4.jpg" alt="BAYOWW STORE">
+                    <div class="links-online"></div>
+                </div>
+
+                <h2>BAYOWW STORE <span>💳</span></h2>
+                <p>Semua link resmi BAYOWW STORE ada di sini</p>
+
+                <div class="links-social-mini">
+                    <a href="https://instagram.com" target="_blank">
+                        <i class="ri-instagram-line"></i>
+                    </a>
+                    <a href="https://telegram.org" target="_blank">
+                        <i class="ri-telegram-line"></i>
+                    </a>
+                    <a href="https://wa.me/6285216704274" target="_blank">
+                        <i class="ri-whatsapp-line"></i>
+                    </a>
+                    <!-- TAMBAHAN BARU -->
+                    <a href="https://tiktok.com/@usernamekamu" target="_blank">
+                        <i class="ri-tiktok-line"></i>
+                    </a>
+                    <a href="https://discord.gg/kodetundang" target="_blank">
+                        <i class="ri-discord-line"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="links-list">
+
+                <a href="https://instagram.com"
+                   target="_blank"
+                   class="link-card ripple">
+
+                    <div class="link-icon instagram">
+                        <i class="ri-instagram-fill"></i>
+                    </div>
+
+                    <div class="link-info">
+                        <strong>Instagram</strong>
+                        <span>Follow Instagram BAYOWW STORE</span>
+                    </div>
+
+                    <div class="link-arrow">
+                        <i class="ri-arrow-right-up-line"></i>
+                    </div>
+                </a>
+
+                <a href="https://telegram.org"
+                   target="_blank"
+                   class="link-card ripple">
+
+                    <div class="link-icon telegram">
+                        <i class="ri-telegram-fill"></i>
+                    </div>
+
+                    <div class="link-info">
+                        <strong>Telegram</strong>
+                        <span>Join channel Telegram kami</span>
+                    </div>
+
+                    <div class="link-arrow">
+                        <i class="ri-arrow-right-up-line"></i>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/6285216704274"
+                   target="_blank"
+                   class="link-card ripple">
+
+                    <div class="link-icon whatsapp">
+                        <i class="ri-whatsapp-fill"></i>
+                    </div>
+
+                    <div class="link-info">
+                        <strong>WhatsApp Admin</strong>
+                        <span>Chat admin untuk bantuan</span>
+                    </div>
+
+                    <div class="link-arrow">
+                        <i class="ri-arrow-right-up-line"></i>
+                    </div>
+                </a>
+
+                <a href="https://linkedin.com"
+                   target="_blank"
+                   class="link-card ripple">
+
+                    <div class="link-icon linkedin">
+                        <i class="ri-linkedin-fill"></i>
+                    </div>
+
+                    <div class="link-info">
+                        <strong>LinkedIn</strong>
+                        <span>Profil resmi BAYOWW STORE</span>
+                    </div>
+
+                    <div class="link-arrow">
+                        <i class="ri-arrow-right-up-line"></i>
+                    </div>
+                </a>
+
+                <!-- TAMBAHAN BARU -->
+                <a href="https://tiktok.com/@usernamekamu"
+                   target="_blank"
+                   class="link-card ripple">
+
+                    <div class="link-icon tiktok">
+                        <i class="ri-tiktok-fill"></i>
+                    </div>
+
+                    <div class="link-info">
+                        <strong>TikTok</strong>
+                        <span>Follow TikTok BAYOWW STORE</span>
+                    </div>
+
+                    <div class="link-arrow">
+                        <i class="ri-arrow-right-up-line"></i>
+                    </div>
+                </a>
+
+                <a href="https://discord.gg/kodetundang"
+                   target="_blank"
+                   class="link-card ripple">
+
+                    <div class="link-icon discord">
+                        <i class="ri-discord-fill"></i>
+                    </div>
+
+                    <div class="link-info">
+                        <strong>Discord</strong>
+                        <span>Join server Discord kami</span>
+                    </div>
+
+                    <div class="link-arrow">
+                        <i class="ri-arrow-right-up-line"></i>
+                    </div>
+                </a>
+
+                <div class="link-card special-link ripple"
+                     onclick="showToast('Website resmi BAYOWW STORE')">
+
+                    <div class="link-icon">
+                        <i class="ri-global-line"></i>
+                    </div>
+
+                    <div class="link-info">
+                        <strong>Website BAYOWW STORE</strong>
+                        <span>Payment &amp; informasi</span>
+                    </div>
+
+                    <div class="link-arrow">
+                        <i class="ri-external-link-line"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FOOTER LINKS -->
+            <div class="links-footer">
+                <div class="links-footer-content">
+                    <i class="ri-shield-check-fill"></i>
+                    <span>Official BAYOWW STORE</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- =========================
+             SHOP PAGE
+        ========================= -->
+        <div class="extra-page" id="shopPage">
+
+            <div class="shop-heading">
+                <div class="shop-heading-icon">
+                    <i class="ri-shopping-bag-3-fill"></i>
+                </div>
+
+                <div>
+                    <h2>Shop BAYOWW STORE</h2>
+                    <p>Produk yang tersedia untuk kamu</p>
+                </div>
+            </div>
+
+            <div class="product-list" id="productList">
+                <!-- Produk otomatis dari JavaScript -->
+            </div>
+
+            <div style="height:30px;"></div>
+
+        </div>
+
+        <!-- BOTTOM NAVIGATION -->
+        <div class="bottom-nav">
+            <button class="nav-item active" onclick="showPage('home', this)">
+                <i class="ri-home-5-line"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="showPage('shop', this)">
+                <i class="ri-shopping-bag-3-line"></i>
+                <span>Shop</span>
+            </button>
+            <button class="nav-item" onclick="showPage('info', this)">
+                <i class="ri-information-line"></i>
+                <span>Info</span>
+            </button>
+            <button class="nav-item" onclick="showPage('links', this)">
+                <i class="ri-links-line"></i>
+                <span>Links</span>
+            </button>
+        </div>
+
+        <!-- FAB CHAT -->
+        <div class="fab-container">
+            <button class="btn-fab ripple" id="fabChat">
+                <i class="ri-customer-service-2-fill"></i>
+            </button>
+        </div>
+
+        <!-- CHAT MODAL -->
+        <div class="chat-modal" id="chatWin">
+            <div class="cm-header">
+                <span>Live Support 👩‍💻</span>
+                <i class="ri-close-line" id="closeChat" style="cursor:pointer; font-size:18px;"></i>
+            </div>
+            <div class="cm-body" id="chatBody">
+                <div class="bubble b-bot">Halo! Ada yang bisa kami bantu 🙏🏻😊?</div>
+            </div>
+            <div class="cm-footer">
+                <button class="c-chip" onclick="sendChat('konfirmasi')">Konfirmasi</button>
+                <button class="c-chip" onclick="sendChat('masalah')">Kendala</button>
+                <button class="c-chip" onclick="sendChat('admin')">Admin</button>
+            </div>
+        </div>
+
+        <!-- NOTIFICATION PANEL -->
+        <div class="notif-panel" id="notifPanel">
+            <div class="notif-box">
+                <div class="nb-header">
+                    <h3>Notifikasi</h3>
+                    <i class="ri-close-circle-fill nb-close" onclick="toggleNotifPanel()"></i>
+                </div>
+                <div class="nb-body" id="notifList">
+                    <div class="empty-state">Belum ada aktivitas terbaru</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHEET OVERLAY -->
+    <div class="sheet-overlay" id="sheet">
+        <div class="sheet-panel">
+            <div style="width:40px; height:5px; background:#ccc; border-radius:10px; margin:0 auto 15px;"></div>
+            <div style="text-align:center; margin-bottom:25px;">
+                <h3 id="sheetTitle" style="color:#000; font-size:16px; font-weight:800;">Payment</h3>
+            </div>
+            <div id="sheetList"></div>
+            <button class="ripple" id="btnCloseSheet" style="width:100%; padding:15px; border-radius:12px; border:none; background:#000; color:#fff; font-weight:700; margin-top:15px;">Tutup</button>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="script.js"></script>
+</body>
+</html>
