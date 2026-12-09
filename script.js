@@ -392,7 +392,7 @@ const products = [
 
         price: 25000,
 
-        image: "poster1.jpg",
+        image: "robux1.jpg",
 
         description:
             "Sedia semua item terbatas (Valk, Dominus, Korblox, Headless). 100% Legal.",
@@ -411,7 +411,7 @@ const products = [
 
         price: 50000,
 
-        image: "poster2.jpg",
+        image: "robux2.jpg",
 
         description:
             "Top up Robux praktis hanya menggunakan Username. Tanpa perlu login akun.",
@@ -430,7 +430,7 @@ const products = [
 
         price: 75000,
 
-        image: "poster3.jpg",
+        image: "robux3.jpg",
 
         description:
             "Top up Robux via login akun dengan proses instan dan harga termurah.",
