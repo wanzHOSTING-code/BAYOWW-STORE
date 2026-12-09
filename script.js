@@ -504,10 +504,6 @@ function renderProducts(){
                     ${product.name}
                 </div>
 
-                <div class="product-price">
-                    ${formatRupiah(product.price)}
-                </div>
-
                 <div class="product-description">
                     ${product.description}
                 </div>
@@ -608,15 +604,12 @@ window.askProduct = function(id){
     playTick();
 
     const message =
-`Halo Admin WANZPAY 👋
+`Halo Admin BAYOWW STORE 👋
 
 Saya ingin bertanya mengenai produk:
 
 📦 Produk:
 ${product.name}
-
-💰 Harga:
-${formatRupiah(product.price)}
 
 Apakah produk tersebut masih tersedia?
 
@@ -641,15 +634,12 @@ window.buyProduct = function(id){
     playTick();
 
     const message =
-`Halo Admin WANZPAY 👋
+`Halo Admin BAYOWW STORE 👋
 
 Saya ingin membeli produk:
 
 📦 Produk:
 ${product.name}
-
-💰 Harga:
-${formatRupiah(product.price)}
 
 Saya siap melakukan pembayaran.
 
